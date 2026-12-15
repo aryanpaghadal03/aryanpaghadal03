@@ -15,7 +15,7 @@
 
 <br/><br/>
 
-<a href="https://github.com/aryanpaghadal03/aryanpaghadal03/raw/main/Aryan_Paghdal Resume.pdf">
+<a href="https://github.com/aryanpaghadal03/aryanpaghadal03/raw/main/Aryan_Paghadal Resume.pdf">
   <img src="https://img.shields.io/badge/Download%20Resume-PDF-FF6B35?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Download Resume"/>
 </a>
 <a href="https://linkedin.com/in/aryan-paghadal-299b00337">
@@ -206,7 +206,7 @@ Track and manage stock with SQLite operations to add, update, delete and search 
 ## 📈 Contribution Graph
 
 <div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=aryanpaghadal03&theme=react-dark&hide_border=true&area=true&custom_title=Contribution%20Graph" alt="activity graph" width="100%"/>
+  <img src="https://ghchart.rshah.org/2c5364/aryanpaghadal03" alt="contribution graph" width="100%"/>
 </div>
 
 ---
@@ -219,14 +219,6 @@ Track and manage stock with SQLite operations to add, update, delete and search 
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/aryanpaghadal03/aryanpaghadal03/output/github-contribution-grid-snake.svg" />
     <img alt="snake animation" src="https://raw.githubusercontent.com/aryanpaghadal03/aryanpaghadal03/output/github-contribution-grid-snake.svg" />
   </picture>
-</div>
-
----
-
-## 🏆 GitHub Trophies
-
-<div align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=aryanpaghadal03&theme=onedark&no-frame=true&no-bg=true&margin-w=15&row=1&column=7" alt="trophies"/>
 </div>
 
 ---
@@ -267,4 +259,4 @@ Track and manage stock with SQLite operations to add, update, delete and search 
 
 <img src="./assets/footer.svg" alt="Thanks for stopping by" width="100%"/>
 
-</div>
+</div

@@ -83,7 +83,7 @@ JWT auth with refresh-token rotation, color/size variant stock tracking, guest-t
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
 ![Razorpay](https://img.shields.io/badge/Razorpay-0C2451?style=flat-square&logo=razorpay&logoColor=white)
 
-🔗 [**Live Demo**](https://friends-brand-store.vercel.app) · [Source Code](https://github.com/aryanpaghadal03/YOUR-FRIENDS-BRAND-REPO)
+🔗 [**Live Demo**](https://friends-brand-store.vercel.app) · [Source Code](https://github.com/aryanpaghadal03/Friend-s-Brand)
 
 </td>
 <td width="50%" valign="top">

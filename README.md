@@ -1,7 +1,7 @@
 <!-- ===================== HEADER ===================== -->
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=230&section=header&text=Aryan%20Paghadal&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Full-Stack%20Developer%20%7C%20MCA%20Student%20%7C%20Gen%20AI%20%26%20Cloud%20Enthusiast&descAlignY=58&descSize=17" alt="header" width="100%"/>
+<img src="./assets/banner.svg" alt="Aryan Paghadal" width="100%"/>
 
 <a href="https://github.com/aryanpaghadal03">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1000&color=00F7FF&center=true&vCenter=true&width=750&lines=Hi%2C+I'm+Aryan+Paghadal;Full-Stack+MERN+Developer;Android+%26+Desktop+App+Builder;IBM+SkillsBuild+Gen+AI+%26+Cloud+Intern;Turning+ideas+into+real+products" alt="Typing SVG" />
@@ -15,7 +15,7 @@
 
 <br/><br/>
 
-<a href="https://github.com/aryanpaghadal03/aryanpaghadal03/raw/main/Aryan_Paghdal Resume.pdf">
+<a href="https://github.com/aryanpaghadal03/aryanpaghadal03/raw/main/Aryan_Paghadal_Resume.pdf">
   <img src="https://img.shields.io/badge/Download%20Resume-PDF-FF6B35?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Download Resume"/>
 </a>
 <a href="https://linkedin.com/in/aryan-paghadal-299b00337">
@@ -161,6 +161,24 @@ Track and manage stock with SQLite operations to add, update, delete and search 
 
 ---
 
+## 🎮 Take a Break and Play
+
+<div align="center">
+
+<a href="https://aryanpaghadal03.github.io/aryanpaghadal03/game/">
+  <img src="./assets/game-preview.svg" alt="Play Firefly Catcher" width="100%"/>
+</a>
+
+<a href="https://aryanpaghadal03.github.io/aryanpaghadal03/game/">
+  <img src="https://img.shields.io/badge/Play-Firefly%20Catcher-8cf27a?style=for-the-badge&logo=gamejolt&logoColor=10341f&labelColor=14224a" alt="Play Firefly Catcher"/>
+</a>
+
+<sub>Works on desktop and mobile. Can you beat my high score?</sub>
+
+</div>
+
+---
+
 ## 📊 GitHub Stats
 
 <div align="center">
@@ -247,6 +265,6 @@ Track and manage stock with SQLite operations to add, update, delete and search 
 
 ### ⭐ If you like my work, leave a star on my repos! ⭐
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=120&section=footer" width="100%" alt="footer"/>
+<img src="./assets/footer.svg" alt="Thanks for stopping by" width="100%"/>
 
 </div>

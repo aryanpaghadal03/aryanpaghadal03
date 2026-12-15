@@ -1,377 +1,295 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Firefly Catcher | Aryan Paghadal</title>
-<style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #070d1f; touch-action: none; -webkit-user-select: none; user-select: none; }
-  canvas { display: block; width: 100%; height: 100%; cursor: none; }
-  #back {
-    position: fixed; left: 14px; bottom: 12px; z-index: 5;
-    font: 600 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    color: #cfe8ff; text-decoration: none; background: rgba(8, 16, 40, .55);
-    padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18);
-    backdrop-filter: blur(4px);
-  }
-  #back:hover { color: #ffe9a8; border-color: rgba(255, 233, 168, .6); }
-</style>
-</head>
-<body>
-<canvas id="c"></canvas>
-<a id="back" href="https://github.com/aryanpaghadal03">&larr; Back to Aryan's GitHub</a>
+<!-- ===================== HEADER ===================== -->
+<div align="center">
 
-<script>
-(() => {
-  const cv = document.getElementById('c');
-  const ctx = cv.getContext('2d');
-  const DURATION = 45;
-  const rand = (a, b) => a + Math.random() * (b - a);
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=230&section=header&text=Aryan%20Paghadal&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Full-Stack%20Developer%20%7C%20MCA%20Student%20%7C%20Gen%20AI%20%26%20Cloud%20Enthusiast&descAlignY=58&descSize=17" alt="header" width="100%"/>
 
-  let W = 0, H = 0, DPR = 1, sc = 1;
-  let stars = [], treesBack = [], treesFront = [];
-  const mouse = { x: -200, y: -200, type: 'mouse', pulse: 0 };
-  let state = 'menu', timeLeft = DURATION, score = 0, combo = 0, mult = 1;
-  let best = 0, newBest = false, overAt = 0, t = 0, nextShoot = 3, caught = 0;
-  try { best = +localStorage.getItem('firefly_best') || 0; } catch (e) {}
+<a href="https://github.com/aryanpaghadal03">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1000&color=00F7FF&center=true&vCenter=true&width=750&lines=Hi%2C+I'm+Aryan+Paghadal;Full-Stack+MERN+Developer;Android+%26+Desktop+App+Builder;IBM+SkillsBuild+Gen+AI+%26+Cloud+Intern;Turning+ideas+into+real+products" alt="Typing SVG" />
+</a>
 
-  const flies = [], parts = [], floaters = [], ripples = [], shoots = [];
+<br/><br/>
 
-  function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    cv.width = W * DPR; cv.height = H * DPR;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    sc = clamp(Math.min(W / 900, H / 600), 0.6, 1.2);
-    stars = Array.from({ length: Math.floor(W * H / 8000) }, () => ({
-      x: rand(0, W), y: rand(0, H * 0.62), r: rand(0.4, 1.6), p: rand(0, 6.28), s: rand(0.5, 2)
-    }));
-    treesBack = Array.from({ length: Math.ceil(W / 55) + 2 }, (_, i) => ({ x: i * 55 + rand(-15, 15), s: rand(0.7, 1.1) }));
-    treesFront = Array.from({ length: Math.ceil(W / 95) + 2 }, (_, i) => ({ x: i * 95 + rand(-25, 25), s: rand(1.1, 1.8) }));
-  }
-  window.addEventListener('resize', resize);
-  resize();
+<img src="https://komarev.com/ghpvc/?username=aryanpaghadal03&label=Profile%20Views&color=0e75b6&style=for-the-badge" alt="profile views"/>
+<a href="https://github.com/aryanpaghadal03?tab=followers"><img src="https://img.shields.io/github/followers/aryanpaghadal03?style=for-the-badge&logo=github&color=181717" alt="followers"/></a>
+<img src="https://img.shields.io/badge/Open%20to-Opportunities-2ea44f?style=for-the-badge" alt="open to opportunities"/>
 
-  /* ---------- game flow ---------- */
-  function start() {
-    state = 'play'; timeLeft = DURATION; score = 0; combo = 0; mult = 1; caught = 0; newBest = false;
-  }
-  function end() {
-    state = 'over'; overAt = t;
-    if (score > best) {
-      best = score; newBest = true;
-      try { localStorage.setItem('firefly_best', String(best)); } catch (e) {}
-    }
-  }
+<br/><br/>
 
-  function spawn() {
-    const gold = Math.random() < 0.12;
-    const a = rand(0, Math.PI * 2);
-    const sp = gold ? rand(110, 150) : rand(45, 95);
-    flies.push({
-      x: rand(W * 0.05, W * 0.95), y: rand(H * 0.15, H * 0.8),
-      a, sp, gold, size: gold ? 5.5 : rand(3.2, 4.6), age: 0,
-      life: gold ? rand(3, 4.2) : rand(5, 8), ph: rand(0, 6.28)
-    });
-  }
+<a href="https://github.com/aryanpaghadal03/aryanpaghadal03/raw/main/Aryan_Paghadal_Resume.pdf">
+  <img src="https://img.shields.io/badge/Download%20Resume-PDF-FF6B35?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Download Resume"/>
+</a>
+<a href="https://linkedin.com/in/aryan-paghadal-299b00337">
+  <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
+</a>
+<a href="mailto:aryanpaghadal3@gmail.com">
+  <img src="https://img.shields.io/badge/Email-Hire%20Me-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
+</a>
 
-  function burst(x, y, gold) {
-    const n = gold ? 26 : 14;
-    for (let i = 0; i < n; i++) {
-      const a = rand(0, Math.PI * 2), s = rand(40, gold ? 260 : 190);
-      parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0, max: rand(0.5, 1.0),
-        r: rand(1.5, 3.2), c: gold ? [255, 214, 90] : [190, 255, 120] });
-    }
-  }
+</div>
 
-  function tryCatch(x, y) {
-    const rad = (mouse.type === 'touch' ? 54 : 38) * sc;
-    let bestF = null, bestD = 1e9;
-    for (const f of flies) {
-      const al = flyAlpha(f);
-      if (al < 0.3) continue;
-      const d = Math.hypot(f.x - x, f.y - y) - f.size;
-      if (d < rad && d < bestD) { bestD = d; bestF = f; }
-    }
-    mouse.pulse = 1;
-    if (bestF) {
-      const f = bestF;
-      combo++; mult = Math.min(5, 1 + Math.floor(combo / 5));
-      const pts = (f.gold ? 5 : 1) * mult;
-      score += pts; caught++;
-      burst(f.x, f.y, f.gold);
-      floaters.push({ x: f.x, y: f.y - 10, txt: '+' + pts, life: 0, c: f.gold ? '#ffd65a' : '#c9ff9a' });
-      if (f.gold) {
-        timeLeft += 2;
-        floaters.push({ x: f.x, y: f.y - 36, txt: '+2s', life: 0, c: '#8fd8ff' });
-      }
-      flies.splice(flies.indexOf(f), 1);
-    } else {
-      combo = 0; mult = 1;
-      ripples.push({ x, y, life: 0 });
-    }
-  }
+---
 
-  function press(x, y) {
-    if (state === 'menu') { start(); return; }
-    if (state === 'over') { if (t - overAt > 0.8) start(); return; }
-    tryCatch(x, y);
-  }
+## 👨‍💻 About Me
 
-  function flyAlpha(f) {
-    return Math.min(1, f.age / 0.6, (f.life - f.age) / 1.0);
-  }
+- 🎓 Pursuing **Master of Computer Applications (MCA)** at **Veer Narmad South Gujarat University (VNSGU)**
+- 🏅 Completed **BCA in 2025** with **86.4%** from A.R. Bhatt Computer Science College
+- ☁️ Completed the **IBM SkillsBuild Gen AI & Cloud Computing Internship** (with AICTE)
+- 🚀 Built **full-stack MERN apps**, an **Android social app** and a **Windows desktop system**
+- 🤖 Exploring **AI-powered apps**, including an AI business assistant using the OpenRouter API
+- 💬 Ask me about **React, Node.js, MongoDB, Java, Android and Firebase**
+- 📍 Based in **Surat, Gujarat, India** 🇮🇳
 
-  /* ---------- input ---------- */
-  cv.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.type = e.pointerType; });
-  cv.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    mouse.x = e.clientX; mouse.y = e.clientY; mouse.type = e.pointerType;
-    press(e.clientX, e.clientY);
-  });
-  cv.addEventListener('pointerup', e => { if (e.pointerType === 'touch') { mouse.x = -200; mouse.y = -200; } });
-  cv.addEventListener('pointerleave', () => { mouse.x = -200; mouse.y = -200; });
-  cv.addEventListener('contextmenu', e => e.preventDefault());
-  window.addEventListener('keydown', e => {
-    if (e.code === 'Space' || e.code === 'Enter') {
-      e.preventDefault();
-      if (state === 'menu' || (state === 'over' && t - overAt > 0.8)) start();
-    }
-  });
+---
 
-  /* ---------- update ---------- */
-  function update(dt) {
-    t += dt;
-    if (state === 'play') {
-      timeLeft -= dt;
-      if (timeLeft <= 0) { timeLeft = 0; end(); }
-    }
-    const target = state === 'play' ? 11 + Math.min(6, Math.floor((DURATION - timeLeft) / 8)) : 7;
-    if (flies.length < target && Math.random() < dt * 5) spawn();
+## 🛠️ Tech Stack
 
-    for (let i = flies.length - 1; i >= 0; i--) {
-      const f = flies[i];
-      f.age += dt;
-      f.a += (Math.random() - 0.5) * 6 * dt;
-      f.x += Math.cos(f.a) * f.sp * dt;
-      f.y += Math.sin(f.a) * f.sp * dt;
-      if (f.x < 20) { f.x = 20; f.a = Math.PI - f.a; }
-      if (f.x > W - 20) { f.x = W - 20; f.a = Math.PI - f.a; }
-      if (f.y < H * 0.12) { f.y = H * 0.12; f.a = -f.a; }
-      if (f.y > H * 0.84) { f.y = H * 0.84; f.a = -f.a; }
-      if (f.age >= f.life) flies.splice(i, 1);
-    }
-    for (let i = parts.length - 1; i >= 0; i--) {
-      const p = parts[i]; p.life += dt;
-      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 120 * dt; p.vx *= 0.985;
-      if (p.life > p.max) parts.splice(i, 1);
-    }
-    for (let i = floaters.length - 1; i >= 0; i--) {
-      const f = floaters[i]; f.life += dt; f.y -= 40 * dt;
-      if (f.life > 0.9) floaters.splice(i, 1);
-    }
-    for (let i = ripples.length - 1; i >= 0; i--) {
-      ripples[i].life += dt; if (ripples[i].life > 0.5) ripples.splice(i, 1);
-    }
-    for (let i = shoots.length - 1; i >= 0; i--) {
-      const s = shoots[i]; s.life += dt; s.x += s.vx * dt; s.y += s.vy * dt;
-      if (s.life > 0.9) shoots.splice(i, 1);
-    }
-    nextShoot -= dt;
-    if (nextShoot <= 0) {
-      shoots.push({ x: rand(0, W * 0.7), y: rand(0, H * 0.25), vx: 520, vy: 210, life: 0 });
-      nextShoot = rand(4, 9);
-    }
-    mouse.pulse = Math.max(0, mouse.pulse - dt * 4);
-  }
+<div align="center">
 
-  /* ---------- drawing helpers ---------- */
-  function ridge(base, amp, seed, color, off) {
-    ctx.beginPath(); ctx.moveTo(-20, H);
-    for (let x = -20; x <= W + 20; x += 10) {
-      const xx = x + off;
-      const y = base - amp * (0.5 + 0.5 * (0.55 * Math.sin(xx * 0.004 + seed) + 0.3 * Math.sin(xx * 0.011 + seed * 2.3) + 0.15 * Math.sin(xx * 0.027 + seed * 4.1)));
-      ctx.lineTo(x, y);
-    }
-    ctx.lineTo(W + 20, H); ctx.closePath(); ctx.fillStyle = color; ctx.fill();
-  }
+**Languages**
 
-  function pine(x, baseY, s, color) {
-    const h = 70 * s, w = 34 * s;
-    ctx.fillStyle = color; ctx.beginPath();
-    for (let i = 0; i < 3; i++) {
-      const top = baseY - h + i * h * 0.28, bot = top + h * 0.42, half = (w / 2) * (0.6 + 0.22 * i);
-      ctx.moveTo(x, top); ctx.lineTo(x - half, bot); ctx.lineTo(x + half, bot);
-    }
-    ctx.fill();
-    ctx.fillRect(x - 2 * s, baseY - h * 0.1, 4 * s, h * 0.12);
-  }
+<img src="https://skillicons.dev/icons?i=java,php,js,c,cpp,python,cs&theme=dark" alt="languages"/>
 
-  function text(str, x, y, size, color, align, weight) {
-    ctx.font = (weight || 600) + ' ' + size + 'px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-    ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = color;
-    ctx.fillText(str, x, y);
-  }
+**Web Technologies**
 
-  function glowText(str, x, y, size, color, glow, align, weight) {
-    ctx.save(); ctx.shadowColor = glow; ctx.shadowBlur = 18;
-    text(str, x, y, size, color, align, weight); ctx.restore();
-  }
+<img src="https://skillicons.dev/icons?i=html,css,react,tailwind,nodejs,express,laravel&theme=dark" alt="web"/>
 
-  function rrect(x, y, w, h, r) {
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
-  }
+**Databases**
 
-  function drawFly(f) {
-    const al = flyAlpha(f); if (al <= 0) return;
-    const c = f.gold ? '255,214,90' : '190,255,120';
-    const flick = 0.75 + 0.25 * Math.sin(t * 6 + f.ph);
-    const R = f.size;
-    const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, R * 6);
-    g.addColorStop(0, 'rgba(' + c + ',' + (0.95 * al * flick) + ')');
-    g.addColorStop(0.25, 'rgba(' + c + ',' + (0.35 * al * flick) + ')');
-    g.addColorStop(1, 'rgba(' + c + ',0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, R * 6, 0, 6.2832); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,235,' + al + ')';
-    ctx.beginPath(); ctx.arc(f.x, f.y, R * 0.55, 0, 6.2832); ctx.fill();
-  }
+<img src="https://skillicons.dev/icons?i=mysql,sqlite,firebase,mongodb&theme=dark" alt="databases"/>
 
-  /* ---------- render ---------- */
-  function render() {
-    const px = clamp(mouse.x < 0 ? W / 2 : mouse.x, 0, W);
-    const par = (px - W / 2) / W;
+**Tools & IDEs**
 
-    const sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, '#060b1c'); sky.addColorStop(0.55, '#14224a'); sky.addColorStop(1, '#3a3a73');
-    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+<img src="https://skillicons.dev/icons?i=git,github,vscode,visualstudio,androidstudio,netbeans,vercel,postman&theme=dark" alt="tools"/>
 
-    for (const s of stars) {
-      ctx.globalAlpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.s + s.p));
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
+</div>
 
-    const mx = W * 0.82, my = H * 0.17, mr = 36 * sc;
-    const mg = ctx.createRadialGradient(mx, my, 0, mx, my, mr * 4.5);
-    mg.addColorStop(0, 'rgba(255,255,255,.55)'); mg.addColorStop(0.3, 'rgba(190,210,255,.22)'); mg.addColorStop(1, 'rgba(150,180,255,0)');
-    ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr * 4.5, 0, 6.2832); ctx.fill();
-    ctx.fillStyle = '#fbfcff'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, 6.2832); ctx.fill();
-    ctx.fillStyle = 'rgba(120,140,190,.18)';
-    ctx.beginPath(); ctx.arc(mx - mr * 0.3, my - mr * 0.15, mr * 0.28, 0, 6.2832); ctx.fill();
-    ctx.beginPath(); ctx.arc(mx + mr * 0.35, my + mr * 0.3, mr * 0.2, 0, 6.2832); ctx.fill();
+---
 
-    for (const s of shoots) {
-      const a = 1 - s.life / 0.9;
-      const g = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 0.12, s.y - s.vy * 0.12);
-      g.addColorStop(0, 'rgba(255,255,255,' + a + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath();
-      ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 0.12, s.y - s.vy * 0.12); ctx.stroke();
-    }
+## 🚀 Featured Projects
 
-    ridge(H * 0.62, H * 0.17, 1.3, '#1d2d5c', par * -10);
-    ridge(H * 0.72, H * 0.13, 4.2, '#142348', par * -22);
-    for (const tr of treesBack) pine(tr.x + par * -34, H * 0.87, tr.s, '#0c2420');
-    const gr = ctx.createLinearGradient(0, H * 0.85, 0, H);
-    gr.addColorStop(0, '#0d2a24'); gr.addColorStop(1, '#06130f');
-    ctx.fillStyle = gr; ctx.fillRect(0, H * 0.86, W, H * 0.14 + 2);
+<table>
+<tr>
+<td width="50%" valign="top">
 
-    ctx.globalCompositeOperation = 'lighter';
-    for (const f of flies) drawFly(f);
-    ctx.globalCompositeOperation = 'source-over';
+### 🛍️ Friend's Brand
+**Full-stack clothing e-commerce platform**
 
-    for (const tr of treesFront) pine(tr.x + par * -58, H * 1.0, tr.s, '#050f0c');
+JWT auth with refresh-token rotation, color/size variant stock tracking, guest-to-user cart merge, coupon + GST checkout with atomic inventory deduction, Razorpay payments, and a role-protected Admin Dashboard.
 
-    ctx.globalCompositeOperation = 'lighter';
-    for (const p of parts) {
-      const a = 1 - p.life / p.max;
-      ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + a + ')';
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (0.5 + a), 0, 6.2832); ctx.fill();
-    }
-    ctx.globalCompositeOperation = 'source-over';
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Tailwind](https://img.shields.io/badge/Tailwind-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
+![Node](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![Razorpay](https://img.shields.io/badge/Razorpay-0C2451?style=flat-square&logo=razorpay&logoColor=white)
 
-    for (const r of ripples) {
-      const a = 1 - r.life / 0.5;
-      ctx.strokeStyle = 'rgba(255,140,120,' + a + ')'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(r.x, r.y, 8 + r.life * 60, 0, 6.2832); ctx.stroke();
-    }
-    for (const f of floaters) {
-      ctx.globalAlpha = 1 - f.life / 0.9;
-      glowText(f.txt, f.x, f.y, 24 * sc, f.c, f.c);
-    }
-    ctx.globalAlpha = 1;
+🔗 [**Live Demo**](https://friends-brand-store.vercel.app) · [Source Code](https://github.com/aryanpaghadal03/YOUR-FRIENDS-BRAND-REPO)
 
-    if (state === 'play') drawHUD();
-    if (state === 'menu') drawMenu();
-    if (state === 'over') drawOver();
-    drawCursor();
-  }
+</td>
+<td width="50%" valign="top">
 
-  function drawHUD() {
-    const bw = Math.min(W * 0.5, 440), x0 = (W - bw) / 2, y0 = 16;
-    ctx.fillStyle = 'rgba(255,255,255,.15)'; rrect(x0, y0, bw, 9, 5); ctx.fill();
-    const ratio = clamp(timeLeft / DURATION, 0, 1);
-    ctx.fillStyle = ratio > 0.3 ? '#8cf27a' : '#ff9f43';
-    if (ratio > 0) { rrect(x0, y0, bw * ratio, 9, 5); ctx.fill(); }
-    glowText(Math.ceil(timeLeft) + 's', W / 2, 44, 20 * sc, '#fff', 'rgba(255,255,255,.4)');
-    glowText('Score ' + score, 18, 40, 22 * sc, '#fff', 'rgba(140,242,122,.5)', 'left');
-    text('Best ' + Math.max(best, score), W - 18, 40, 18 * sc, 'rgba(255,255,255,.75)', 'right');
-    if (mult > 1) glowText('x' + mult + ' COMBO', W / 2, 72, 22 * sc, '#ffd65a', '#ffb347', 'center', 800);
-    else if (combo > 1) text(combo + ' in a row', W / 2, 72, 17 * sc, 'rgba(255,255,255,.7)');
-  }
+### 📊 InsightAI
+**AI-powered business intelligence dashboard**
 
-  function dim(a) { ctx.fillStyle = 'rgba(5,10,28,' + a + ')'; ctx.fillRect(0, 0, W, H); }
+Manage and analyze products, customers, inventory and expenses with JWT auth, protected routes, REST APIs, and an AI Business Assistant (OpenRouter API) that generates actionable insights.
 
-  function drawMenu() {
-    dim(0.5);
-    glowText('Firefly Catcher', W / 2, H * 0.3, 64 * sc, '#ffe9a8', '#ffb347', 'center', 800);
-    text('Catch the glowing fireflies before they fade away', W / 2, H * 0.3 + 56 * sc, 20 * sc, '#cfe8ff');
-    text('Golden fireflies = 5 points and +2 seconds', W / 2, H * 0.3 + 100 * sc, 17 * sc, '#ffd65a');
-    text('Chain catches for up to x5 combo. A missed click breaks it!', W / 2, H * 0.3 + 128 * sc, 17 * sc, 'rgba(255,255,255,.8)');
-    const a = 0.6 + 0.4 * Math.sin(t * 3);
-    ctx.globalAlpha = a;
-    glowText('Tap / click / press Space to start', W / 2, H * 0.3 + 190 * sc, 24 * sc, '#8cf27a', '#8cf27a', 'center', 700);
-    ctx.globalAlpha = 1;
-    if (best > 0) text('Your best: ' + best, W / 2, H * 0.3 + 232 * sc, 17 * sc, 'rgba(255,255,255,.7)');
-  }
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Tailwind](https://img.shields.io/badge/Tailwind-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
+![Node](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![OpenRouter](https://img.shields.io/badge/OpenRouter-6467F2?style=flat-square)
 
-  function drawOver() {
-    dim(0.55);
-    glowText("Time's up!", W / 2, H * 0.28, 58 * sc, '#ffe9a8', '#ffb347', 'center', 800);
-    glowText(score + ' points', W / 2, H * 0.28 + 66 * sc, 36 * sc, '#fff', 'rgba(140,242,122,.6)', 'center', 700);
-    text(caught + ' fireflies caught', W / 2, H * 0.28 + 108 * sc, 18 * sc, '#cfe8ff');
-    if (newBest) glowText('New personal best!', W / 2, H * 0.28 + 148 * sc, 24 * sc, '#ffd65a', '#ffb347', 'center', 800);
-    else text('Best: ' + best, W / 2, H * 0.28 + 148 * sc, 20 * sc, 'rgba(255,255,255,.75)');
-    if (t - overAt > 0.8) {
-      ctx.globalAlpha = 0.6 + 0.4 * Math.sin(t * 3);
-      glowText('Tap / click / press Space to play again', W / 2, H * 0.28 + 205 * sc, 22 * sc, '#8cf27a', '#8cf27a', 'center', 700);
-      ctx.globalAlpha = 1;
-    }
-  }
+🔗 [**Live Demo**](https://insightai-project-delta.vercel.app) · [Source Code](https://github.com/aryanpaghadal03/YOUR-INSIGHTAI-REPO)
 
-  function drawCursor() {
-    if (mouse.x < 0) return;
-    const r = (state === 'play' ? 26 : 18) * sc + mouse.pulse * 12;
-    ctx.save();
-    ctx.shadowColor = '#ffd27a'; ctx.shadowBlur = 14;
-    ctx.strokeStyle = 'rgba(255,214,120,.95)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(mouse.x, mouse.y, r, 0, 6.2832); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,214,120,.95)';
-    ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 2.5, 0, 6.2832); ctx.fill();
-    ctx.restore();
-  }
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-  /* ---------- loop ---------- */
-  let last = performance.now();
-  function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    update(dt); render();
-    requestAnimationFrame(frame);
-  }
-  for (let i = 0; i < 7; i++) { spawn(); flies[i].age = rand(0, 2); }
-  requestAnimationFrame(frame);
-})();
-</script>
-</body>
-</html>
+### 📱 Flare
+**Android social media application**
+
+A Twitter-inspired app to share opinions, browse posts and interact, with Firebase powering user data, real-time backend and engagement features like likes.
+
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Android Studio](https://img.shields.io/badge/Android_Studio-3DDC84?style=flat-square&logo=androidstudio&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+
+🔗 [Source Code](https://github.com/aryanpaghadal03/YOUR-FLARE-REPO)
+
+</td>
+<td width="50%" valign="top">
+
+### 🗃️ Inventory Management System
+**Windows desktop application**
+
+Track and manage stock with SQLite operations to add, update, delete and search products while keeping stock data accurate.
+
+![C#](https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![Visual Studio](https://img.shields.io/badge/Visual_Studio-5C2D91?style=flat-square&logo=visualstudio&logoColor=white)
+
+🔗 [Source Code](https://github.com/aryanpaghadal03/YOUR-INVENTORY-REPO)
+
+</td>
+</tr>
+</table>
+
+---
+
+## 💼 Experience
+
+| 🏢 Organization | 📌 Role | 📅 Duration |
+|---|---|---|
+| **IBM SkillsBuild** × **AICTE** | Gen AI & Cloud Computing Intern | 22 Jun 2026 – 31 Jul 2026 |
+
+- Completed an intensive internship on **Generative AI and Cloud Computing**
+- Gained practical understanding of **AI workflows, modern cloud concepts and emerging tools**
+
+## 🎓 Education
+
+| 🎓 Degree | 🏫 Institution | 📅 Status |
+|---|---|---|
+| **MCA** | Veer Narmad South Gujarat University (VNSGU) | Currently pursuing |
+| **BCA** | A.R. Bhatt Computer Science College (Una) | 2025 · 86.4% |
+| **10th & 12th** | Shree Swaminarayan Gurukul Kumar Vidhyalaya (Droneshwar) | Completed |
+
+## 📜 Certifications
+
+- ☁️ **IBM SkillsBuild Gen AI & Cloud Computing Internship Certificate**, IBM SkillsBuild in association with AICTE (2026)
+
+---
+
+## 📊 GitHub Stats
+
+<div align="center">
+
+<a href="https://github.com/aryanpaghadal03">
+  <img height="180" src="https://github-readme-stats.vercel.app/api?username=aryanpaghadal03&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true&rank_icon=github" alt="stats"/>
+</a>
+<a href="https://github.com/aryanpaghadal03">
+  <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=aryanpaghadal03&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="top languages"/>
+</a>
+
+<br/>
+
+<img src="https://streak-stats.demolab.com?user=aryanpaghadal03&theme=tokyonight&hide_border=true&border_radius=10" alt="streak"/>
+
+<br/><br/>
+
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=aryanpaghadal03&theme=tokyonight" alt="profile details" height="160"/>
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=aryanpaghadal03&theme=tokyonight" alt="repos per language" height="160"/>
+
+</div>
+
+---
+
+## 📈 Contribution Graph
+
+<div align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=aryanpaghadal03&theme=react-dark&hide_border=true&area=true&custom_title=Contribution%20Graph" alt="activity graph" width="100%"/>
+</div>
+
+---
+
+## 🐍 Contribution Snake
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aryanpaghadal03/aryanpaghadal03/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/aryanpaghadal03/aryanpaghadal03/output/github-contribution-grid-snake.svg" />
+    <img alt="snake animation" src="https://raw.githubusercontent.com/aryanpaghadal03/aryanpaghadal03/output/github-contribution-grid-snake.svg" />
+  </picture>
+</div>
+
+---
+
+## 🏆 GitHub Trophies
+
+<div align="center">
+  <img src="https://github-profile-trophy.vercel.app/?username=aryanpaghadal03&theme=onedark&no-frame=true&no-bg=true&margin-w=15&row=1&column=7" alt="trophies"/>
+</div>
+
+---
+
+## 🎯 Currently Exploring
+
+| 🎯 Goal | 📚 Progress |
+|---|---|
+| Generative AI & AI-powered apps | ![Progress](https://geps.dev/progress/60) |
+| Cloud Computing | ![Progress](https://geps.dev/progress/50) |
+| Full-Stack MERN Development | ![Progress](https://geps.dev/progress/80) |
+| Data Structures & Algorithms | ![Progress](https://geps.dev/progress/55) |
+
+---
+
+## 💬 Quote of the Day
+
+<div align="center">
+  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="quote"/>
+</div>
+
+---
+
+## 🤝 Let's Connect
+
+<div align="center">
+
+<a href="https://github.com/aryanpaghadal03"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+<a href="https://linkedin.com/in/aryan-paghadal-299b00337"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+<a href="mailto:aryanpaghadal3@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+<a href="https://github.com/aryanpaghadal03/aryanpaghadal03/raw/main/Aryan_Paghadal_Resume.pdf"><img src="https://img.shields.io/badge/Resume-FF6B35?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Resume"/></a>
+<a href="https://friends-brand-store.vercel.app"><img src="https://img.shields.io/badge/Friend's%20Brand-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Friend's Brand"/></a>
+<a href="https://insightai-project-delta.vercel.app"><img src="https://img.shields.io/badge/InsightAI-6467F2?style=for-the-badge&logo=vercel&logoColor=white" alt="InsightAI"/></a>
+
+<br/><br/>
+
+### ⭐ If you like my work, leave a star on my repos! ⭐
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=120&section=footer" width="100%" alt="footer"/>
+
+</div>
+
+<!--
+=====================================================================
+SETUP NOTES (delete this block after setup)
+
+1. Create a PUBLIC repo named exactly:  aryanpaghadal03
+2. Upload README.md and Aryan_Paghadal_Resume.pdf to the repo root.
+3. Replace the 4 placeholders:
+   YOUR-FRIENDS-BRAND-REPO, YOUR-INSIGHTAI-REPO,
+   YOUR-FLARE-REPO, YOUR-INVENTORY-REPO
+
+SNAKE ANIMATION (optional)
+Create file: .github/workflows/snake.yml  with:
+
+name: Generate Snake
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+      - uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+Then open the Actions tab and run "Generate Snake" once.
+=====================================================================
+-->

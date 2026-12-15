@@ -100,7 +100,7 @@ Manage and analyze products, customers, inventory and expenses with JWT auth, pr
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
 ![OpenRouter](https://img.shields.io/badge/OpenRouter-6467F2?style=flat-square)
 
-🔗 [**Live Demo**](https://insightai-project-delta.vercel.app) · [Source Code](https://github.com/aryanpaghadal03/YOUR-INSIGHTAI-REPO)
+🔗 [**Live Demo**](https://insightai-project-delta.vercel.app) · [Source Code](https://github.com/aryanpaghadal03/)
 
 </td>
 </tr>

@@ -15,7 +15,7 @@
 
 <br/><br/>
 
-<a href="https://github.com/aryanpaghadal03/aryanpaghadal03/raw/main/Aryan_Paghadal_Resume.pdf">
+<a href="https://github.com/aryanpaghadal03/aryanpaghadal03/raw/main/Aryan_Paghdal Resume.pdf">
   <img src="https://img.shields.io/badge/Download%20Resume-PDF-FF6B35?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Download Resume"/>
 </a>
 <a href="https://linkedin.com/in/aryan-paghadal-299b00337">
